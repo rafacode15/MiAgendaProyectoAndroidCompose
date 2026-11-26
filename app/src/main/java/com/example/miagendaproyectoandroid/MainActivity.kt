@@ -16,9 +16,15 @@ import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.SwitchCompat
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.ComposeView
 import androidx.core.widget.doAfterTextChanged
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.example.miagendaproyectoandroid.ui.compose.CabeceraAgenda
+import com.example.miagendaproyectoandroid.ui.theme.MiAgendaTheme
 class MainActivity : AppCompatActivity() {
     companion object {
         private const val TAG = "MainActivity"
@@ -29,7 +35,7 @@ class MainActivity : AppCompatActivity() {
     }
     private var listaActual: List<Contacto> = emptyList()
     private var peticion = 0
-    private lateinit var tvContador: TextView
+    private var total by mutableIntStateOf(0)
     private lateinit var tvPorCategoria: TextView
     private lateinit var tvError: TextView
     private lateinit var etBuscar: EditText
@@ -43,7 +49,9 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
         Log.d(TAG, "onCreate")
-        tvContador = findViewById(R.id.tvContador)
+        findViewById<ComposeView>(R.id.composeHeader).setContent {
+            MiAgendaTheme { CabeceraAgenda(total = total) }
+        }
         tvPorCategoria = findViewById(R.id.tvPorCategoria)
         tvError = findViewById(R.id.tvError)
         etBuscar = findViewById(R.id.etBuscar)
@@ -142,7 +150,7 @@ class MainActivity : AppCompatActivity() {
             filtrada.sortedBy { it.nombre.lowercase() }
         }
         adapter.actualizar(ordenada)
-        tvContador.text = getString(R.string.contador_contactos, listaActual.size)
+        total = listaActual.size
         tvPorCategoria.text = listaActual
             .groupingBy { it.categoria }
             .eachCount()
