@@ -20,11 +20,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.miagendaproyectoandroid.Contacto
+import com.example.miagendaproyectoandroid.R
 import com.example.miagendaproyectoandroid.ui.theme.MiAgendaTheme
 
 @OptIn(ExperimentalFoundationApi::class)
@@ -35,14 +39,19 @@ fun ContactoItem(
     modifier: Modifier = Modifier,
     onLongClick: (Contacto) -> Unit = {}
 ) {
+    val etiquetaAbrir = stringResource(R.string.a11y_abrir_contacto)
+    val etiquetaOpciones = stringResource(R.string.a11y_mas_opciones)
     Row(
         modifier = modifier
             .fillMaxWidth()
             .heightIn(min = 48.dp)
             .combinedClickable(
+                onClickLabel = etiquetaAbrir,
+                onLongClickLabel = etiquetaOpciones,
                 onClick = { onClick(contacto) },
                 onLongClick = { onLongClick(contacto) }
             )
+            .semantics(mergeDescendants = true) {}
             .padding(16.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -50,7 +59,8 @@ fun ContactoItem(
             modifier = Modifier
                 .size(40.dp)
                 .clip(CircleShape)
-                .background(MaterialTheme.colorScheme.primary),
+                .background(MaterialTheme.colorScheme.primary)
+                .clearAndSetSemantics {},
             contentAlignment = Alignment.Center
         ) {
             Text(

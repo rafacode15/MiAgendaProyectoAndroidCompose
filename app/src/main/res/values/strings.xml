@@ -51,6 +51,10 @@
     <string name="ajuste_confirmar">Confirmar antes de eliminar</string>
     <string name="lista_vacia">Aún no tienes contactos</string>
     <string name="btn_reintentar">Reintentar</string>
+    <string name="a11y_abrir_contacto">Abrir contacto</string>
+    <string name="a11y_mas_opciones">Más opciones</string>.\gradlew.bat assembleDebug
+    git add .
+    git commit -m "a11y: semántica en lista de contactos y cabecera"
     <string-array name="categorias">
         <item>Familia</item>
         <item>Amigos</item>

@@ -38,8 +38,6 @@ sealed interface ContactosUiState {
         val porCategoria: Map<String, Int> = emptyMap()
     ) : ContactosUiState
 }
-
-/** Composable "conectado": el único de la lista que conoce el ViewModel. */
 @Composable
 fun ContactosRoute(
     viewModel: ContactosViewModel,
@@ -58,8 +56,6 @@ fun ContactosRoute(
         onReintentar = { viewModel.cargar() }
     )
 }
-
-/** Stateless: recibe el estado y lambdas, no sabe nada del ViewModel. */
 @Composable
 fun ContactosScreen(
     state: ContactosUiState,
